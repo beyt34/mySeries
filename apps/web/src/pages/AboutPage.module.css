@@ -1,0 +1,43 @@
+.intro {
+  max-width: 40rem;
+  margin-top: var(--s4);
+}
+
+.heading {
+  margin-block: var(--s6) var(--s4);
+}
+
+/* Geniş ekranda solda kaynağın adı, sağda ondan alınan bilgi. */
+.sources li {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 40rem);
+  gap: var(--s1) var(--s6);
+  align-items: baseline;
+  padding-block: var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+.sources a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+}
+
+.sources img {
+  width: 8rem;
+}
+
+.sources p + p {
+  margin-top: var(--s2);
+}
+
+.terms {
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 720px) {
+  .sources li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

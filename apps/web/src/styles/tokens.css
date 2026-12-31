@@ -1,0 +1,53 @@
+/* Görsel dil TV test kartından gelir: soğuk gri zemin, koyu ekran üstünde parlak dikey çubuklar. */
+:root {
+  color-scheme: light dark;
+
+  --ground: light-dark(oklch(0.945 0.005 240), oklch(0.185 0.008 250));
+  --surface: light-dark(oklch(0.99 0.002 240), oklch(0.225 0.01 250));
+  --sunken: light-dark(oklch(0.905 0.008 240), oklch(0.275 0.012 250));
+  --line: light-dark(oklch(0.82 0.01 240), oklch(0.36 0.014 250));
+  /* Girdilerin kenarlığı: boş alanı gösteren tek çizgi olduğu için ayraçlardan belirgindir. */
+  --control-line: light-dark(oklch(0.62 0.01 240), oklch(0.53 0.014 250));
+  --ink: light-dark(oklch(0.22 0.015 250), oklch(0.95 0.004 240));
+  --muted: light-dark(oklch(0.45 0.018 250), oklch(0.74 0.014 245));
+  --focus: light-dark(oklch(0.52 0.115 235), oklch(0.8 0.12 205));
+  --danger: light-dark(oklch(0.5 0.19 25), oklch(0.74 0.15 25));
+
+  /* Çubuk renkleri yalnız anlam taşır, süs olarak kullanılmaz. Hepsi --screen zemini içindir. */
+  --screen: oklch(0.17 0.01 250);
+  --watched: oklch(0.8 0.125 200);
+  --next: oklch(0.87 0.175 95);
+  --ready: oklch(0.72 0.012 245);
+  --upcoming: oklch(0.5 0.014 250);
+
+  /* "Yeni çıktı" rozeti; üstündeki yazı beyazdır. */
+  --new: oklch(0.53 0.205 12);
+
+  --font: 'Archivo Variable', system-ui, sans-serif;
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.1875rem;
+  --text-xl: 1.5rem;
+  --text-hero: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
+
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2.25rem;
+  --s7: 3.5rem;
+
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --radius: 4px;
+  --header-height: 4rem;
+  /* Mobilde alttaki gezinme çubuğunun yüksekliği; geniş ekranda 0. */
+  --tabbar-height: 0rem;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --header-height: 3.75rem;
+    --tabbar-height: 3.5rem;
+  }
+}

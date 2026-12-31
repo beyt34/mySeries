@@ -1,0 +1,91 @@
+.head {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: var(--s4) var(--s5);
+}
+
+.head > :first-child {
+  grid-row: span 2;
+}
+
+.head h1 {
+  font-size: var(--text-hero);
+  font-stretch: 68%;
+  font-weight: 780;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.head h1 + p {
+  margin-top: var(--s2);
+}
+
+.about {
+  display: grid;
+  gap: var(--s4);
+}
+
+.facts {
+  display: grid;
+  gap: var(--s1);
+  font-variant-numeric: tabular-nums;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--s3);
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  overflow-wrap: anywhere;
+}
+
+.biography p {
+  white-space: pre-line;
+}
+
+/* Sessiz düğmenin yazısı, iç boşluğu kadar dışa alınarak metnin kenarına hizalanır. */
+.biography button {
+  margin: var(--s1) calc(-1 * var(--s2)) 0;
+}
+
+.head + p,
+.photos + p {
+  margin-top: var(--s5);
+}
+
+.photos,
+.shows {
+  margin-top: var(--s6);
+}
+
+.shows h2 {
+  margin-bottom: var(--s4);
+}
+
+.shows b {
+  font-weight: 650;
+}
+
+@media (max-width: 720px) {
+  .head {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: end;
+    column-gap: var(--s4);
+  }
+
+  .head > :first-child {
+    grid-row: auto;
+  }
+
+  .about {
+    grid-column: 1 / -1;
+  }
+}

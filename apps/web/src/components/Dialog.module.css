@@ -1,0 +1,89 @@
+/* Sayfanın margin sıfırlaması tarayıcının ortalamasını da sildiği için margin burada yeniden verilir. */
+.dialog {
+  --width: 34rem;
+  flex-direction: column;
+  width: min(var(--width), 100% - 2 * var(--gutter));
+  max-width: none;
+  max-height: min(44rem, 100dvh - 2 * var(--s5));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--ground);
+  color: var(--ink);
+  /* Düğmesine çift tıklanınca pencere başlığından bir kelime seçili açılmasın. */
+  user-select: none;
+}
+
+/*
+ * --photo-height: başlık ve düğmelerden kalan yer. Pencerenin eni bundan hesaplanır; resmin iki yanında boşluk kalmaz.
+ * Kısa ekranda (yan duran telefon, yakınlaştırılmış sayfa) resim küçük kalmaz, pencerenin içi kayar.
+ */
+.dialog[data-photo] {
+  --photo-height: max(12rem, 100dvh - 12rem);
+  max-height: calc(100dvh - 2 * var(--s3));
+}
+
+.dialog[data-photo='portrait'] {
+  --width: max(34rem, var(--photo-height) * 2 / 3 + 2 * var(--gutter));
+}
+
+.dialog[data-photo='wide'] {
+  --width: calc(var(--photo-height) * 16 / 9 + 2 * var(--gutter));
+}
+
+/* display yalnız açıkken verilir; yoksa kapalı pencere de sayfada görünürdü. */
+.dialog[open] {
+  display: flex;
+}
+
+.dialog::backdrop {
+  background: color-mix(in oklab, var(--screen) 65%, transparent);
+}
+
+/* Pencere açıkken arkadaki sayfa kaymaz. Perde kaydırma çubuğunun yerini örtmez; orayı bu zemin karartır. */
+html:has(.dialog[open]) {
+  background: color-mix(in srgb, var(--screen) 65%, var(--ground));
+  overflow: hidden;
+}
+
+.dialog > h2 {
+  margin: var(--s4) var(--gutter);
+  overflow-wrap: anywhere;
+}
+
+/* En az yükseklik: çok yakınlaştırılmış ekranda liste kaybolmaz, pencerenin tamamı kayar. */
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s5);
+  min-height: 8rem;
+  padding: var(--s4) var(--gutter);
+  border-block: 1px solid var(--line);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s2);
+  padding: var(--s3) var(--gutter);
+}
+
+.footer p {
+  flex: 1 0 100%;
+  color: var(--danger);
+  font-size: var(--text-s);
+}
+
+@media (max-width: 720px) {
+  .dialog {
+    width: 100%;
+    max-height: calc(100dvh - var(--s7));
+    margin-bottom: 0;
+    border-width: 1px 0 0;
+    border-radius: 6px 6px 0 0;
+  }
+}

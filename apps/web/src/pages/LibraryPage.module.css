@@ -1,0 +1,104 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--s3) var(--s5);
+  margin-block: var(--s3) var(--s5);
+}
+
+.states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+}
+
+.states a {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 2.5rem;
+  padding-inline: var(--s3);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: var(--text-s);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.states a:hover {
+  background: var(--sunken);
+  color: var(--ink);
+}
+
+.states a[aria-current] {
+  background: var(--ink);
+  color: var(--ground);
+  forced-color-adjust: none;
+}
+
+.states span {
+  font-weight: 450;
+}
+
+/* Genişlik sabittir: platform adları duruma göre değişince satır oynamaz. */
+.selects {
+  display: grid;
+  flex: 0 1 27rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--s3);
+}
+
+.selects label {
+  display: grid;
+  gap: var(--s1);
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+/* Yan boşluk dardır: iki kutunun yan yana durduğu en dar ekranda da en uzun sıralama adı kesilmesin. */
+.selects select {
+  width: 100%;
+  padding-inline: var(--s2);
+  color: var(--ink);
+}
+
+.date {
+  display: inline-block;
+  color: var(--muted);
+}
+
+.providers {
+  --logo-size: 1.5rem;
+  display: flex;
+  gap: var(--s1);
+}
+
+/* Aynı satırdaki kartların puanları, üstlerindeki içerik farklı boyda olsa da aynı hizada durur. */
+.ratings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--s4);
+  min-height: 2rem;
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.ratings b {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.nothing {
+  display: grid;
+  justify-items: start;
+  gap: var(--s3);
+}
+
+.source {
+  margin-top: var(--s6);
+  color: var(--muted);
+  font-size: var(--text-s);
+}

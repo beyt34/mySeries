@@ -1,0 +1,48 @@
+.box {
+  position: relative;
+  flex: 1;
+  max-width: 34rem;
+}
+
+.box input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding-inline: 2.6rem;
+  appearance: none;
+}
+
+.box input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.box svg {
+  position: absolute;
+  inset: 0 auto 0 0.85rem;
+  width: 1.1rem;
+  height: 100%;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.box kbd {
+  position: absolute;
+  inset: 0 0.7rem 0 auto;
+  height: 1.5rem;
+  margin-block: auto;
+  padding-inline: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--muted);
+  font: 600 0.8rem/1.4rem var(--font);
+  pointer-events: none;
+}
+
+.box:focus-within kbd {
+  display: none;
+}
+
+@media (hover: none) {
+  .box kbd {
+    display: none;
+  }
+}

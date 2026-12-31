@@ -1,0 +1,23 @@
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--text-s);
+}
+
+.picker legend {
+  float: left;
+  margin-right: var(--s2);
+  padding: 0;
+  color: var(--muted);
+}
+
+.picker select,
+.picker input[type='date'] {
+  min-height: 2.25rem;
+  padding-block: 0;
+}

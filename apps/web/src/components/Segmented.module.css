@@ -1,0 +1,46 @@
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: var(--text-s);
+}
+
+.group label {
+  position: relative;
+  flex: 1 1 var(--option-basis, auto);
+  cursor: pointer;
+}
+
+/* Radyo düğmesi görünmez ama yerindedir; klavye ve ekran okuyucu onu kullanır. */
+.group input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.group span {
+  display: block;
+  padding: 0.45rem var(--option-inset, 0.7rem);
+  border-radius: 3px;
+  text-align: center;
+}
+
+.group label:hover span {
+  background: var(--sunken);
+}
+
+/* Karşıtlık temasında da seçili olan, zemin renginden belli olur. */
+.group input:checked + span {
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 600;
+  forced-color-adjust: none;
+}
+
+.group input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

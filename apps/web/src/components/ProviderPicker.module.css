@@ -1,0 +1,65 @@
+.other {
+  display: grid;
+  gap: var(--s1);
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+.other input {
+  width: 100%;
+  color: var(--ink);
+  font-size: var(--text-m);
+}
+
+.providers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  column-gap: var(--s4);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.providers legend,
+.providers p {
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+.providers legend {
+  padding: 0;
+}
+
+.providers p {
+  grid-column: 1 / -1;
+}
+
+.providers legend,
+.providers p {
+  padding-bottom: var(--s2);
+}
+
+.provider {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s3);
+  min-height: 2.75rem;
+  border-top: 1px solid var(--line);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.provider:has(:disabled) {
+  color: var(--muted);
+  cursor: default;
+}
+
+.logo {
+  display: grid;
+}
+
+.provider:has(:disabled) .logo {
+  opacity: 0.5;
+}

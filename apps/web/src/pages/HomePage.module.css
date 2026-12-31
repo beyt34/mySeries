@@ -1,0 +1,128 @@
+.section {
+  margin-top: var(--s6);
+}
+
+.section > h2 {
+  margin-bottom: var(--s4);
+}
+
+.item {
+  grid-template-rows: 1fr auto auto;
+  grid-template-columns: 5.25rem minmax(0, 1fr) auto;
+}
+
+.item > a {
+  grid-row: span 3;
+}
+
+/* Düğmelerin yazısı, üstündeki bölüm adıyla aynı hizada başlar. */
+.moves {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2 / -1;
+  align-items: center;
+  gap: 0 var(--s2);
+  font-size: var(--text-s);
+}
+
+.moves > button:first-child {
+  margin-left: calc(-1 * var(--s2));
+}
+
+.progress {
+  display: flex;
+  grid-column: 2 / -1;
+  align-items: center;
+  gap: var(--s3);
+  font-size: var(--text-s);
+}
+
+.progress > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.nothing {
+  max-width: 40rem;
+}
+
+.waiting li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s1) var(--s4);
+  padding-block: var(--s3);
+  border-top: 1px solid var(--line);
+}
+
+.waiting a {
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.waiting a:hover {
+  text-decoration: underline;
+}
+
+.releases {
+  display: grid;
+  grid-auto-columns: 9.5rem;
+  grid-auto-flow: column;
+  justify-content: start;
+  gap: var(--s4);
+  /* Kaydırılan kap taşanı keser; üstteki pay, ilk satırın odak çerçevesi içindir. */
+  margin: calc(-1 * var(--s1)) calc(-1 * var(--gutter)) 0;
+  padding: var(--s1) var(--gutter) var(--s2);
+  overflow-x: auto;
+}
+
+.releases li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  align-items: center;
+  font-size: var(--text-s);
+}
+
+.release {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: var(--s2);
+  font-size: var(--text-m);
+  font-stretch: 85%;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+/* Görülen kart yerinde durur; bağlantısı çalıştığı için yalnız görseli soluklaşır. */
+.releases [data-seen] .release > :first-child {
+  opacity: 0.45;
+}
+
+/* Posterin altına bitişir ve yuvarlak köşelerini örter; üstünde dursa posterdeki adı kapatırdı. */
+.badge {
+  margin-top: calc(-3px - var(--s2));
+  padding: 0.25rem 0.5rem;
+  border-radius: 0 0 3px 3px;
+  background: var(--new);
+  color: white;
+  font-size: var(--text-s);
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .item {
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    gap: var(--s2) var(--s3);
+  }
+
+  .waiting li {
+    grid-template-columns: 1fr auto;
+  }
+
+  .waiting a {
+    grid-column: 1 / -1;
+  }
+}

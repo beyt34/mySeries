@@ -1,0 +1,28 @@
+.poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 3px;
+  background: var(--sunken);
+  object-fit: cover;
+}
+
+.missing {
+  display: grid;
+  align-content: end;
+  overflow: hidden;
+  container-type: inline-size;
+  background:
+    linear-gradient(90deg, var(--watched) 0 25%, var(--ready) 0 50%, var(--next) 0 75%, var(--upcoming) 0) top / 100% 12%
+      no-repeat,
+    var(--screen);
+}
+
+.missing span {
+  padding: 8cqi;
+  color: oklch(0.95 0.004 240);
+  font-size: clamp(0.5rem, 15cqi, 2rem);
+  font-stretch: 70%;
+  font-weight: 720;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,91 @@
+/* Geniş ekranda solda bölüm adı, sağda içeriği. */
+.section {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 40rem);
+  gap: var(--s4) var(--s6);
+  align-items: baseline;
+  margin-top: var(--s5);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--line);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--s1) var(--s5);
+  font-size: var(--text-s);
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+/* Yedek hatasının metninde bölünmeyen uzun dosya yolu olabilir. */
+.errors {
+  padding-left: var(--s4);
+  border-left: 4px solid var(--danger);
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+}
+
+.errors li {
+  margin-top: var(--s2);
+}
+
+.task {
+  display: grid;
+  justify-items: start;
+  gap: var(--s2);
+  margin-top: var(--s2);
+}
+
+/* Bir tıklama komutun tamamını seçer. */
+.body code {
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius);
+  background: var(--sunken);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.9em;
+  white-space: nowrap;
+  user-select: all;
+}
+
+.body .command {
+  padding: var(--s2) var(--s3);
+}
+
+.steps {
+  padding-left: var(--s5);
+  list-style: decimal;
+}
+
+.steps li + li {
+  margin-top: var(--s2);
+}
+
+.backup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s4);
+  font-size: var(--text-s);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+@media (max-width: 720px) {
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

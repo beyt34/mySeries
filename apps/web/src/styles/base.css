@@ -1,0 +1,159 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scrollbar-gutter: stable;
+  /* Üstteki başlığın ve alttaki gezinmenin arkasında kalan öğe görünür sayılmaz. */
+  scroll-padding-block: calc(var(--header-height) + var(--s4)) calc(var(--tabbar-height) + var(--s4));
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-stretch: 78%;
+  font-weight: 720;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--text-xl);
+}
+
+h3 {
+  font-size: var(--text-l);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: from-font;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Odağın yalnız koddan verildiği kaplar: sayfanın kendisi, bölüm, pencere başlığı. */
+[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
+:where(input:not([type='checkbox'], [type='radio']), select, textarea) {
+  min-height: 2.5rem;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+:where(input[type='checkbox']) {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--ink);
+}
+
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* Sayfa kabı ve sayfalar arası ortak parçalar. Geri kalan stiller bileşenlerin kendi dosyalarındadır. */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding-top: var(--header-height);
+}
+
+/* Kısa sayfada boşluğu bu kap doldurur, altbilgi pencerenin altında kalır. */
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: var(--s5) var(--gutter) var(--s7);
+}
+
+.page > h1 {
+  font-size: calc(var(--text-xl) * 1.25);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Kısa pencerede (yan duran telefon, çok yakınlaştırılmış sayfa) başlık yapışmaz; Layout.module.css ile birlikte. */
+@media (max-height: 26rem) {
+  html {
+    scroll-padding-top: var(--s4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Deneme kayıtları; canlı kayıtlar C:\Publish\mySeries\db klasöründedir
+/db/
+*.db
+*.db-shm
+*.db-wal
+
+# TMDB anahtarı burada durur
+.env

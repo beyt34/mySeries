@@ -1,0 +1,58 @@
+.where {
+  display: grid;
+  gap: var(--s3);
+  font-size: var(--text-s);
+}
+
+.where > h2 {
+  font-size: var(--text-l);
+}
+
+.kinds > div {
+  display: grid;
+  grid-template-columns: 4.75rem minmax(0, 1fr);
+  column-gap: var(--s2);
+  padding-block: var(--s2);
+  border-top: 1px solid var(--line);
+}
+
+.kinds dt {
+  color: var(--muted);
+  line-height: 2rem;
+}
+
+.kinds dd {
+  grid-column: 2;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.kinds dd,
+.kinds a {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 2rem;
+}
+
+.kinds a {
+  text-decoration: none;
+}
+
+.kinds a:hover {
+  text-decoration: underline;
+}
+
+/* Uzun platform adı alt satıra iner, logoyu daraltmaz. */
+.logo {
+  display: grid;
+  flex: none;
+}
+
+.source {
+  color: var(--muted);
+}
+
+.edit {
+  justify-self: start;
+}

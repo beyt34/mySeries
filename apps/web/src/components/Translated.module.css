@@ -1,0 +1,27 @@
+.text {
+  display: grid;
+  gap: var(--s1);
+  max-width: 65ch;
+}
+
+.note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--s3);
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+.note button {
+  padding: 0.125rem 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.18em;
+}
+
+.note button:hover {
+  color: var(--ink);
+}

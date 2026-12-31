@@ -1,0 +1,271 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s3) var(--s4);
+  margin-bottom: var(--s4);
+}
+
+/* Tarih seçimi kendi satırındadır: yıl ya da ay kutusu eklenince seçenekler imlecin altından kaymaz. */
+.head fieldset {
+  flex-basis: 100%;
+}
+
+/* Satırlar iç boşlukları kadar dışa taşar; onay kutuları başlıkla aynı hizada durur. */
+.seasons {
+  margin-inline: calc(-1 * var(--s2));
+  border-bottom: 1px solid var(--line);
+}
+
+.season {
+  border-top: 1px solid var(--line);
+}
+
+/* Sütunlar sabit oranlıdır; bütün sezonların şeritleri aynı yerde başlar ve biter. */
+.row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.5fr) 6.5rem;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  min-height: 3.25rem;
+  padding: var(--s2);
+  font-variant-numeric: tabular-nums;
+}
+
+.row > span {
+  font-size: var(--text-s);
+  line-height: 1.3;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Sezonun süresi, bölüm sayısının altındadır. */
+.row > span small {
+  display: block;
+  font-size: inherit;
+}
+
+/* Bölümleri belli olmayan sezonda şerit yoktur; ad onun yerini de kullanır. */
+.row > h3:last-child {
+  grid-column: 2 / -1;
+}
+
+.toggle {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 1.3;
+  text-align: start;
+}
+
+/* Satırın her yeri sezonu açıp kapatır; onay kutusu bu katmanın üstünde kalır. */
+.toggle::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.toggle:focus-visible {
+  outline: none;
+}
+
+.toggle:focus-visible::after {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.toggle svg {
+  flex: none;
+  width: 0.75rem;
+  color: var(--muted);
+  transition: rotate 0.15s ease-out;
+}
+
+.toggle[aria-expanded='true'] svg {
+  rotate: 90deg;
+}
+
+.toggle small {
+  color: var(--muted);
+  font-size: var(--text-s);
+  font-stretch: 100%;
+  font-weight: 400;
+}
+
+.toggle:disabled {
+  cursor: default;
+}
+
+.toggle:disabled svg {
+  visibility: hidden;
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-width: 2rem;
+  min-height: 2rem;
+  cursor: pointer;
+}
+
+.box input {
+  flex: none;
+  cursor: inherit;
+}
+
+.box:has(:disabled) {
+  cursor: default;
+}
+
+.row .box {
+  position: relative;
+  z-index: 1;
+}
+
+.badge {
+  flex: none;
+  padding: 0.1rem 0.4rem;
+  background: var(--new);
+  color: white;
+  font-size: var(--text-s);
+  font-stretch: 85%;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* Bölümün onay kutusu, sezon adının başladığı yere hizalanır. */
+.episodes {
+  padding: 0 0 var(--s4) calc(2rem + var(--s3));
+}
+
+.episode {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--s3);
+  padding: var(--s1) var(--s2);
+  border-radius: var(--radius);
+  font-variant-numeric: tabular-nums;
+  /* Ekran dışındaki satır çizilmez; yüzlerce bölümlük sezon da akıcı kalır. */
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 3.8rem;
+}
+
+/* Tıklanan alan yazı kadardır; satırın boş yerine basmak bölümü işaretlemez. */
+.episode .box {
+  justify-self: start;
+}
+
+.name {
+  font-weight: 560;
+  overflow-wrap: anywhere;
+}
+
+.name small {
+  font-size: var(--text-s);
+  font-weight: 400;
+}
+
+.episode[data-upcoming] .name {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--s3);
+  grid-column: 1;
+  padding-left: calc(1.25rem + var(--s3));
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+.facts button {
+  padding: 0.125rem 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.18em;
+}
+
+.facts button:hover,
+.facts button[aria-expanded='true'] {
+  color: var(--ink);
+}
+
+.plot {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s3) var(--s4);
+  padding: var(--s2) 0 var(--s3) calc(1.25rem + var(--s3));
+}
+
+/* Büyük resmin penceresi de bu kabın içinde çizilir; kural yalnız küçük resme uygulanır. */
+.plot > button img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 3px;
+  background: var(--sunken);
+  object-fit: cover;
+}
+
+.plot > div:only-child {
+  grid-column: 1 / -1;
+}
+
+.episode > button {
+  grid-area: 1 / 2 / span 2;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Sezon satırı yalnız basınca açılıp kapanacaksa vurgulanır; onay kutusunun üstünde ve bölümü olmayan sezonda değil. */
+@media (hover: hover) {
+  .row:has(.toggle:enabled:hover),
+  .episode:hover {
+    background: var(--surface);
+  }
+}
+
+@media (max-width: 720px) {
+  .row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  /* Şerit, sezon adının altına iner. */
+  .row > div {
+    grid-area: 2 / 2 / auto / -1;
+  }
+
+  .episodes {
+    padding-left: 0;
+  }
+
+  .episode .box {
+    grid-column: 1 / -1;
+  }
+
+  .episode > button {
+    grid-area: 2 / 2;
+  }
+
+  .plot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plot > button {
+    max-width: 22rem;
+  }
+}

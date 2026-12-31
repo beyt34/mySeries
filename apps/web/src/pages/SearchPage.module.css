@@ -1,0 +1,106 @@
+.hint {
+  max-width: 40rem;
+  margin-top: var(--s3);
+  color: var(--muted);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3) var(--s5);
+  margin-bottom: var(--s5);
+}
+
+.top h1 {
+  font-size: calc(var(--text-xl) * 1.25);
+  overflow-wrap: anywhere;
+}
+
+/* Yeri baştan ayrılır: yıl, ay ya da gün kutusu eklenince seçenekler imlecin altından kaymaz. */
+.top fieldset {
+  flex: 1 1 44rem;
+}
+
+.also {
+  margin-bottom: var(--s4);
+  color: var(--muted);
+}
+
+/* Yazılan adla bulunanların altındaysa onlardan ayrılır. */
+.results + .also {
+  margin-top: var(--s5);
+}
+
+.also b {
+  color: var(--ink);
+}
+
+.results {
+  transition: opacity 0.15s;
+}
+
+.results[aria-busy] {
+  opacity: 0.5;
+}
+
+.item {
+  grid-template-columns: 5.25rem minmax(0, 1fr);
+}
+
+.item p + p {
+  margin-top: var(--s2);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s3);
+}
+
+.facts b {
+  font-weight: 650;
+}
+
+.overview {
+  display: -webkit-box;
+  color: var(--muted);
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.more {
+  margin-top: var(--s5);
+}
+
+@media (max-width: 720px) {
+  .item {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: var(--s3);
+  }
+
+  .item > a {
+    grid-row: auto;
+  }
+
+  .overview {
+    -webkit-line-clamp: 2;
+  }
+
+  /* Dar ekranda düğmeler posterin altına iner ve satırı doldurur. */
+  .actions {
+    grid-column: 1 / -1;
+  }
+
+  .actions > button {
+    flex: 1 1 auto;
+  }
+}

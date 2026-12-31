@@ -1,0 +1,1 @@
+ALTER TABLE `library` ADD `split_pilot` integer DEFAULT false NOT NULL;

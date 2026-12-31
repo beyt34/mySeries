@@ -1,0 +1,30 @@
+/* Posterlerin yan yana dizildiği sayfaların ortak ızgarası ve kartı. */
+
+/* Yarım genişlikten küçük alt sınır, en dar telefonda da iki sütun kalmasını sağlar. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(10rem, 50% - var(--s4)), 1fr));
+  gap: var(--s6) var(--s4);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  font-size: var(--text-s);
+}
+
+.link {
+  display: grid;
+  gap: var(--s2);
+  text-decoration: none;
+}
+
+.link :is(h2, h3) {
+  font-size: var(--text-l);
+  overflow-wrap: anywhere;
+}
+
+.link:hover :is(h2, h3) {
+  text-decoration: underline;
+}

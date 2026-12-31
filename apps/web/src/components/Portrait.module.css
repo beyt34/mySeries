@@ -1,0 +1,23 @@
+.portrait {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 3px;
+  background: var(--sunken);
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.missing {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  container-type: inline-size;
+  color: var(--muted);
+}
+
+.missing span {
+  font-size: 38cqi;
+  font-stretch: 75%;
+  font-weight: 700;
+  line-height: 1;
+}

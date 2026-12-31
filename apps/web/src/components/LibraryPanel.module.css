@@ -1,0 +1,204 @@
+/* Yan sütunda alanlar alt alta, geniş kapta yan yana durur. */
+.panel {
+  /* Beş durum, dar sütunda tek satıra sığmaz; üçü üstte, ikisi altta durur. */
+  --option-inset: var(--s2);
+  --option-basis: 30%;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: start;
+  gap: var(--s5);
+}
+
+.panel fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.panel legend {
+  margin-bottom: var(--s2);
+  padding: 0;
+}
+
+.panel legend,
+.note label,
+.name label {
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+/* Sessiz düğmenin yazısı, iç boşluğu kadar dışa alınarak sütunun kenarına hizalanır. */
+.panel button {
+  margin-inline: calc(-1 * var(--s2));
+}
+
+.unwatched {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s4);
+  margin-top: var(--s2);
+  font-size: var(--text-s);
+}
+
+/* Dar sütunda rakam çubukların altına iner; çubuklar basılamayacak kadar incelmez, "10 / 10" ikiye bölünmez. */
+.rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s4);
+}
+
+.scale {
+  --filled: oklch(0.95 0.004 240);
+
+  display: flex;
+  flex: 1 1 20rem;
+  height: 2.75rem;
+  padding-inline: 2.5px;
+  border-radius: var(--radius);
+  background: var(--screen);
+  /* Karşıtlık temasında da puan çubuklardan okunur. */
+  forced-color-adjust: none;
+}
+
+/* Çubukların arası da etikete dahildir; imleç aralıktan geçerken önizleme kesilmez. */
+.scale label {
+  position: relative;
+  display: grid;
+  flex: 1;
+  padding: 4px 1.5px;
+  cursor: pointer;
+}
+
+/* Radyo düğmesi görünmez ama yerindedir; klavye ve ekran okuyucu onu kullanır. */
+.scale input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.scale i {
+  background: var(--upcoming);
+}
+
+.scale label:has(:checked) i,
+.scale label:has(~ label :checked) i {
+  background: var(--filled);
+}
+
+.scale input:focus-visible + i {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+/* İmlece kadar önizleme. Klavyeyle gezerken imleç çubukların üstünde kalmış olabilir; o sırada seçilen puan görünür. */
+@media (hover: hover) {
+  .scale:not(:has(:focus-visible)) label:hover i,
+  .scale:not(:has(:focus-visible)) label:has(~ label:hover) i {
+    background: var(--filled);
+  }
+
+  .scale:not(:has(:focus-visible)) label:hover ~ label i {
+    background: var(--upcoming);
+  }
+}
+
+.score {
+  display: flex;
+  flex: 1 1 11rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  min-height: 2rem;
+  font-size: var(--text-s);
+}
+
+.points {
+  font-size: calc(var(--text-xl) * 1.25);
+  font-stretch: 70%;
+  font-weight: 760;
+  line-height: 1;
+}
+
+.points span {
+  color: var(--muted);
+}
+
+.note {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s2);
+}
+
+.note [role='status'] {
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+.note textarea {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 4rem;
+  field-sizing: content;
+  resize: vertical;
+}
+
+.name {
+  display: grid;
+  gap: var(--s2);
+}
+
+.name input {
+  width: 100%;
+}
+
+.split {
+  font-size: var(--text-s);
+}
+
+.split label {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 2rem;
+  cursor: pointer;
+}
+
+.split input {
+  flex: none;
+  cursor: inherit;
+}
+
+.split p {
+  color: var(--muted);
+}
+
+.saved {
+  animation: expire 0.3s 2.5s forwards;
+}
+
+.unsaved {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  color: var(--danger);
+}
+
+@keyframes expire {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Button rengini bu iki değişkenden alır; onları değiştirmek seçici yarışına girmekten sağlamdır. */
+.remove {
+  --muted: var(--danger);
+  --ink: var(--danger);
+
+  grid-column: 1 / -1;
+  justify-self: start;
+}

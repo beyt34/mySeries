@@ -1,0 +1,33 @@
+{
+  "name": "myseries",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kişisel dizi takip portalı",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c cyan,magenta \"npm run dev -w @myseries/api\" \"npm run dev -w @myseries/web\"",
+    "build": "npm run build -w @myseries/web",
+    "start": "node apps/api/src/server.ts",
+    "demo": "npm run build && node apps/api/src/demo/server.ts",
+    "sync": "node scripts/sync.ts",
+    "backup": "pwsh -NoProfile -File scripts/backup.ps1",
+    "db:generate": "npm run db:generate -w @myseries/core --",
+    "typecheck": "concurrently -g \"npm:typecheck:*\"",
+    "typecheck:node": "tsc -p tsconfig.json",
+    "typecheck:web": "tsc -p apps/web/tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,44 @@
+/* Posteri solda, bilgisi sağda duran dizi kartı. Sütunlarını onu kullanan sayfa belirler. */
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr));
+  gap: var(--s4);
+}
+
+.card {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--s3) var(--s4);
+  align-items: start;
+  padding: var(--s3);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.card > a {
+  grid-row: span 2;
+  text-decoration: none;
+}
+
+/* Dizinin adı tek ve uzun bir sözcük olabilir. */
+.what {
+  padding-top: var(--s1);
+  overflow-wrap: anywhere;
+}
+
+.what :is(h2, h3) {
+  font-size: var(--text-l);
+}
+
+.what :is(h2, h3) a {
+  text-decoration: none;
+}
+
+.what :is(h2, h3) a:hover {
+  text-decoration: underline;
+}
+
+.what p {
+  margin-top: 0.15rem;
+  font-size: var(--text-s);
+}
